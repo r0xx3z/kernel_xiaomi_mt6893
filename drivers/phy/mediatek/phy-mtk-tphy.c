@@ -1443,7 +1443,7 @@ static void u2_phy_instance_power_off(struct mtk_tphy *tphy,
 		writel(tmp, com + U3D_U2PHYDCR0);
 	}
 
-#if (defined CONFIG_MACH_MT6781) || (defined CONFIG_MACH_MT6768)
+#if (defined CONFIG_MACH_MT6781) || (defined CONFIG_MACH_MT6768) || (defined CONFIG_MACH_MT6893)
 	/*
 	 * set SW_BC11_EN as 0 which is charger control DPDM
 	 * to disable USB DPDM
@@ -1943,7 +1943,7 @@ static void phy_v1_banks_init(struct mtk_tphy *tphy,
 	}
 }
 
-#ifdef CONFIG_MACH_MT6771
+#if defined(CONFIG_MACH_MT6771) || defined(CONFIG_MACH_MT6893)
 static struct mtk_phy_instance *bc11_instance;
 #endif
 
@@ -2121,7 +2121,7 @@ static void u2_phy_props_set(struct mtk_tphy *tphy,
 	tmp |= PA2_RG_U2_CLKREF_REV_1_VAL(0x3);
 	writel(tmp, com + U3P_USBPHYACR2);
 #endif
-#ifdef CONFIG_MACH_MT6771
+#if defined(CONFIG_MACH_MT6771) || defined(CONFIG_MACH_MT6893)
 	if ((tphy->phys[0] == instance) && (instance->type == PHY_TYPE_USB2))
 		bc11_instance = instance;
 #endif
@@ -2476,7 +2476,7 @@ static struct platform_driver mtk_tphy_driver = {
 
 module_platform_driver(mtk_tphy_driver);
 
-#ifdef CONFIG_MACH_MT6771
+#if defined(CONFIG_MACH_MT6771) || defined(CONFIG_MACH_MT6893)
 void Charger_Detect_Init(void)
 {
 	struct u2phy_banks *u2_banks;
