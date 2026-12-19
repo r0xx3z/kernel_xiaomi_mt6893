@@ -2557,10 +2557,6 @@ static inline unsigned long schedutil_cpu_util(int cpu, unsigned long util_cfs,
 }
 #endif /* CONFIG_CPU_FREQ_GOV_SCHEDUTIL */
 
-#ifdef CONFIG_CPU_FREQ
-extern u64 cpufreq_pelt_decay(u64 val, u64 delta_ns);
-#endif
-
 #ifdef CONFIG_HAVE_SCHED_AVG_IRQ
 static inline unsigned long cpu_util_irq(struct rq *rq)
 {
