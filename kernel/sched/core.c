@@ -3099,6 +3099,9 @@ static void __init sched_init_bore(void) {
 	init_task.se.burst_penalty = 0;
 	init_task.se.burst_score = 0;
 	init_task.se.child_burst_last_cached = 0;
+	init_task.se.group_burst = 0;
+	init_task.se.group_burst_cnt = 0;
+	init_task.se.group_burst_last_cached = 0;
 }
 
 void inline sched_fork_bore(struct task_struct *p) {
@@ -3106,6 +3109,9 @@ void inline sched_fork_bore(struct task_struct *p) {
 	p->se.curr_burst_penalty = 0;
 	p->se.burst_score = 0;
 	p->se.child_burst_last_cached = 0;
+	p->se.group_burst = 0;
+	p->se.group_burst_cnt = 0;
+	p->se.group_burst_last_cached = 0;
 }
 
 static u32 count_child_tasks(struct task_struct *p) {
@@ -3127,7 +3133,7 @@ static inline bool child_burst_cache_expired(struct task_struct *p, u64 now) {
 
 static void __update_child_burst_cache(
 	struct task_struct *p, u32 cnt, u32 sum, u64 now) {
-	u8 avg = 0;
+	u16 avg = 0;
 	if (cnt) avg = sum / cnt;
 	p->se.child_burst = max(avg, p->se.burst_penalty);
 	p->se.child_burst_cnt = cnt;
@@ -3148,7 +3154,7 @@ static inline void update_child_burst_direct(struct task_struct *p, u64 now) {
 	__update_child_burst_cache(p, cnt, sum, now);
 }
 
-static inline u8 __inherit_burst_direct(struct task_struct *p, u64 now) {
+static inline u16 __inherit_burst_direct(struct task_struct *p, u64 now) {
 	struct task_struct *parent = p->real_parent;
 	if (child_burst_cache_expired(parent, now))
 		update_child_burst_direct(parent, now);
@@ -3186,7 +3192,7 @@ static void update_child_burst_topological(
 	*asum += sum;
 }
 
-static inline u8 __inherit_burst_topological(struct task_struct *p, u64 now) {
+static inline u16 __inherit_burst_topological(struct task_struct *p, u64 now) {
 	struct task_struct *anc = p->real_parent;
 	u32 cnt = 0, sum = 0;
 
@@ -3201,13 +3207,35 @@ static inline u8 __inherit_burst_topological(struct task_struct *p, u64 now) {
 }
 
 static inline void inherit_burst(struct task_struct *p) {
-	u8 burst_cache;
+	u16 burst_cache;
 	u64 now = ktime_get_ns();
 
 	read_lock(&tasklist_lock);
-	burst_cache = likely(sched_burst_fork_atavistic)?
-		__inherit_burst_topological(p, now):
-		__inherit_burst_direct(p, now);
+	if (p->group_leader != p) {
+		struct task_struct *leader = p->group_leader;
+		struct task_struct *thread;
+		u32 count = 0, sum = 0;
+
+		if (now - leader->se.group_burst_last_cached >
+		    sched_burst_cache_lifetime) {
+			for_each_thread(leader, thread) {
+				if (!task_is_inheritable(thread))
+					continue;
+				count++;
+				sum += thread->se.burst_penalty;
+			}
+			leader->se.group_burst_cnt = count;
+			leader->se.group_burst = count ? sum / count : 0;
+			leader->se.group_burst = max(leader->se.group_burst,
+							leader->se.burst_penalty);
+			leader->se.group_burst_last_cached = now;
+		}
+		burst_cache = leader->se.group_burst;
+	} else {
+		burst_cache = likely(sched_burst_fork_atavistic)?
+			__inherit_burst_topological(p, now):
+			__inherit_burst_direct(p, now);
+	}
 	read_unlock(&tasklist_lock);
 
 	p->se.prev_burst_penalty = max(p->se.prev_burst_penalty, burst_cache);
@@ -7288,7 +7316,7 @@ void __init sched_init(void)
 
 #ifdef CONFIG_SCHED_BORE
 	sched_init_bore();
-	printk(KERN_INFO "BORE (Burst-Oriented Response Enhancer) CPU Scheduler modification 5.1.0 by Masahito Suzuki");
+	printk(KERN_INFO "BORE (Burst-Oriented Response Enhancer) 7.0.4 CFS backport by Masahito Suzuki");
 #endif // CONFIG_SCHED_BORE
 
 	wait_bit_init();

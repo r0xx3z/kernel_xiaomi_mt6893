@@ -115,28 +115,34 @@ uint __read_mostly sched_bore                   = 1;
 uint __read_mostly sched_burst_smoothness_long  = 1;
 uint __read_mostly sched_burst_smoothness_short = 0;
 uint __read_mostly sched_burst_fork_atavistic   = 2;
-uint __read_mostly sched_burst_penalty_offset   = 22;
-uint __read_mostly sched_burst_penalty_scale    = 1280;
-uint __read_mostly sched_burst_cache_lifetime   = 60000000;
+uint __read_mostly sched_burst_penalty_offset   = 24;
+uint __read_mostly sched_burst_penalty_scale    = 1536;
+uint __read_mostly sched_burst_cache_lifetime   = 75000000;
 
-#define MAX_BURST_PENALTY (39U <<2)
+#define MAX_BURST_PENALTY ((40U << 8) - 1)
 
-static inline u32 log2plus1_u64_u32f8(u64 v) {
-	u32 msb = fls64(v);
-	s32 excess_bits = msb - 9;
-    u8 fractional = (0 <= excess_bits)? v >> excess_bits: v << -excess_bits;
-	return msb << 8 | fractional;
+/* BORE 7.x fixed-point log2(1 + burst_time), with 8 fractional bits. */
+static inline u32 log2p1_u64_u32f8(u64 value)
+{
+	u32 exponent, mantissa;
+
+	if (unlikely(!value))
+		return 0;
+
+	exponent = fls64(value);
+	mantissa = (u32)((value << (64 - exponent)) << 1 >> 56);
+	return (exponent << 8) | mantissa;
 }
 
-static inline u32 calc_burst_penalty(u64 burst_time) {
-	u32 greed, tolerance, penalty, scaled_penalty;
+static inline u32 calc_burst_penalty(u64 burst_time)
+{
+	u32 greed = log2p1_u64_u32f8(burst_time);
+	u32 tolerance = sched_burst_penalty_offset << 8;
+	s32 diff = (s32)greed - (s32)tolerance;
+	u32 penalty = diff & ~(diff >> 31);
+	u32 scaled = penalty * sched_burst_penalty_scale >> 10;
 
-	greed = log2plus1_u64_u32f8(burst_time);
-	tolerance = sched_burst_penalty_offset << 8;
-	penalty = max(0, (s32)greed - (s32)tolerance);
-	scaled_penalty = penalty * sched_burst_penalty_scale >> 16;
-
-	return min(MAX_BURST_PENALTY, scaled_penalty);
+	return min_t(u32, MAX_BURST_PENALTY, scaled);
 }
 
 static inline u64 scale_slice(u64 delta, struct sched_entity *se) {
@@ -146,14 +152,18 @@ static inline u64 scale_slice(u64 delta, struct sched_entity *se) {
 static inline struct task_struct *task_of(struct sched_entity *se);
 
 static void update_burst_score(struct sched_entity *se) {
-	if (!entity_is_task(se)) return;
-	struct task_struct *p = task_of(se);
-	u8 prio = p->static_prio - MAX_RT_PRIO;
-	u8 prev_prio = min(39, prio + se->burst_score);
+	struct task_struct *p;
+	u8 prio, prev_prio, new_prio;
 
-	se->burst_score = se->burst_penalty >> 2;
+	if (!entity_is_task(se))
+		return;
+	p = task_of(se);
+	prio = p->static_prio - MAX_RT_PRIO;
+	prev_prio = min(39, prio + se->burst_score);
 
-	u8 new_prio = min(39, prio + se->burst_score);
+	se->burst_score = se->burst_penalty >> 8;
+
+	new_prio = min(39, prio + se->burst_score);
 	if (new_prio != prev_prio)
 		reweight_task(p, new_prio);
 }
