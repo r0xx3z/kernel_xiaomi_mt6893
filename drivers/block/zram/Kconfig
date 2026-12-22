@@ -58,17 +58,12 @@ config ZRAM_MULTI_COMP
 config ZRAM_DEFAULT_RECOMP_ALGORITHM
 	string "Default secondary ZRAM compression algorithm"
 	depends on ZRAM && ZRAM_MULTI_COMP
-	default "lzo-rle"
+	default "zstd"
 	help
 	  Compression algorithm used for automatic recompression.  This is
 	  the secondary algorithm; the primary algorithm configured with
 	  ZRAM_DEFAULT_COMP_ALGORITHM is still used for new writes.
 
-	  LZO-rle is a good default because it is already selected by ZRAM and
-	  is fast enough for background recompression.  A slower algorithm
-	  such as deflate can save more memory, but it also makes reads of
-	  recompressed pages slower.  Leave this empty to disable the
-	  default secondary algorithm.
 
 config ZRAM_AUTO_RECOMP
 	bool "Automatically recompress idle ZRAM pages"
