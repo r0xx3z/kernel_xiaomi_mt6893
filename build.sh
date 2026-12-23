@@ -6,8 +6,8 @@ function compile()
     export LC_ALL=C && export USE_CCACHE=1
     ccache -M 100G
     export ARCH=arm64
-    export KBUILD_BUILD_HOST=Sweet
-    export KBUILD_BUILD_USER="Llorens"
+    export KBUILD_BUILD_HOST=MPK
+    export KBUILD_BUILD_USER="Ll0rens"
     export DEVICE="Agate"
 
     mkdir -p out

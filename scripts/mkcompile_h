@@ -73,10 +73,18 @@ UTS_TRUNCATE="cut -b -$UTS_LEN"
   echo \#define LINUX_COMPILE_BY \"`echo $LINUX_COMPILE_BY | $UTS_TRUNCATE`\"
   echo \#define LINUX_COMPILE_HOST \"`echo $LINUX_COMPILE_HOST | $UTS_TRUNCATE`\"
 
-  CC_VERSION=$($CC -v 2>&1 | grep ' version ' | sed 's/[[:space:]]*$//')
-  LD_VERSION=$($LD -v | head -n1 | sed 's/(compatible with [^)]*)//' \
-		      | sed 's/[[:space:]]*$//')
-  printf '#define LINUX_COMPILER "%s"\n' "$CC_VERSION, $LD_VERSION"
+  if [ -n "$KBUILD_COMPILER_STRING" ]; then
+    # init/version.c wraps LINUX_COMPILER in "( )", so close and reopen
+    # them here to get two separate groups instead of nested ones
+    if [ -n "$KBUILD_BUILD_MACHINE" ]; then
+      KBUILD_COMPILER_STRING="$KBUILD_COMPILER_STRING) (Compiled on $KBUILD_BUILD_MACHINE"
+    fi
+    printf '#define LINUX_COMPILER "%s"\n' "$KBUILD_COMPILER_STRING"
+  else
+    CC_VERSION=$($CC -v 2>&1 | grep ' version ' | sed 's/[[:space:]]*$//;s/ ([^()]*)//g')
+    LD_VERSION=$($LD -v | head -n1 | sed 's/[[:space:]]*$//;s/ ([^()]*)//g')
+    printf '#define LINUX_COMPILER "%s"\n' "$CC_VERSION, $LD_VERSION"
+  fi
 ) > .tmpcompile
 
 # Only replace the real compile.h if the new one is different,

@@ -303,8 +303,12 @@ include scripts/Kbuild.include
 
 # Read KERNELRELEASE from include/config/kernel.release (if it exists)
 KERNELRELEASE = $(shell cat include/config/kernel.release 2> /dev/null)
-KERNELVERSION = $(VERSION)$(if $(PATCHLEVEL),.$(PATCHLEVEL)$(if $(SUBLEVEL),.$(SUBLEVEL)))$(EXTRAVERSION)
+KERNELVERSION = $(VERSION)$(if $(PATCHLEVEL),.$(PATCHLEVEL)$(if $(SUBLEVEL),.$(SUBLEVEL)))
 export VERSION PATCHLEVEL SUBLEVEL KERNELRELEASE KERNELVERSION
+
+KBUILD_COMPILER_STRING := Clang/LLD 18.1.8
+KBUILD_BUILD_MACHINE := Lenovo Legion 9i Gen 10
+export KBUILD_COMPILER_STRING KBUILD_BUILD_MACHINE
 
 include scripts/subarch.include
 
