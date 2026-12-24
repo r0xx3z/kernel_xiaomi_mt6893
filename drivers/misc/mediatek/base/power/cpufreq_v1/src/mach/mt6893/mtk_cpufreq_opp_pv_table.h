@@ -12,7 +12,7 @@
 static unsigned int FY_26G26G[NR_FREQ * NR_MT_CPU_DVFS][ARRAY_COL_SIZE] = {
 	/* Freq, Vproc, post_div, clk_div */
 	/* LL */
-	{ 2000, 160, 1, 1 },
+	{ 2100, 162, 1, 1 },
 	{ 1800, 152, 1, 1 },
 	{ 1725, 149, 1, 1 },
 	{ 1625, 145, 1, 1 },
@@ -84,7 +84,7 @@ static unsigned int FY_26G26G[NR_FREQ * NR_MT_CPU_DVFS][ARRAY_COL_SIZE] = {
 static unsigned int FY_30G26G[NR_FREQ * NR_MT_CPU_DVFS][ARRAY_COL_SIZE] = {
 	/* Freq, Vproc, post_div, clk_div */
 	/* LL */
-	{ 2000, 160, 1, 1 },
+	{ 2100, 162, 1, 1 },
 	{ 1800, 152, 1, 1 },
 	{ 1725, 149, 1, 1 },
 	{ 1625, 145, 1, 1 },
@@ -154,7 +154,7 @@ static unsigned int FY_30G26G[NR_FREQ * NR_MT_CPU_DVFS][ARRAY_COL_SIZE] = {
 };
 
 static unsigned int FY_30G28G[NR_FREQ * NR_MT_CPU_DVFS][ARRAY_COL_SIZE] = {
-	{ 2000, 160, 1, 1 },
+	{ 2100, 162, 1, 1 },
 	{ 1800, 152, 1, 1 },
 	{ 1725, 149, 1, 1 },
 	{ 1625, 145, 1, 1 },

@@ -1503,6 +1503,11 @@ static void get_volt_table_in_thread(struct eem_det *det)
 			ndet->ops->eem_2_pmic(ndet, ndet->VMAX))),
 			final_clamp_val);
 
+		/* Never drop the overclocked LL top OPP below its PV voltage */
+		if ((ndet->ctrl_id == EEM_CTRL_L) && (i == 0) &&
+			(ndet->volt_tbl_pmic[i] < ndet->volt_tbl_orig[0]))
+			ndet->volt_tbl_pmic[i] = ndet->volt_tbl_orig[0];
+
 		/*
 		 * eem_error("[%s].volt[%d]=0x%X, Ori[0x%x], pmic[%d]=0x%x(%d)\n", det->name,
 		 * i, det->volt_tbl[i], det->volt_tbl_orig[i], i, det->volt_tbl_pmic[i],

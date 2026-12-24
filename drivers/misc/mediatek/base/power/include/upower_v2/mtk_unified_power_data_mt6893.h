@@ -25,8 +25,8 @@
 
 struct upower_tbl upower_tbl_l_26G26G = {
 	.row = {
-		{.cap = 108, .volt = 65000, .dyn_pwr = 14987,
-			.lkg_pwr = {23131, 23131, 23131, 23131, 23131, 23131} },
+		{.cap = 108, .volt = 62500, .dyn_pwr = 11085,
+			.lkg_pwr = {21386, 21386, 21386, 21386, 21386, 21386} },
 		{.cap = 124, .volt = 65000, .dyn_pwr = 17984,
 			.lkg_pwr = {23131, 23131, 23131, 23131, 23131, 23131} },
 		{.cap = 135, .volt = 66875, .dyn_pwr = 21416,
@@ -55,8 +55,8 @@ struct upower_tbl upower_tbl_l_26G26G = {
 			.lkg_pwr = {46544, 46544, 46544, 46544, 46544, 46544} },
 		{.cap = 231, .volt = 95000, .dyn_pwr = 102413,
 			.lkg_pwr = {48670, 48670, 48670, 48670, 48670, 48670} },
-		{.cap = 241, .volt = 100000, .dyn_pwr = 120926,
-			.lkg_pwr = {55099, 55099, 55099, 55099, 55099, 55099} },
+		{.cap = 253, .volt = 101250, .dyn_pwr = 127389,
+			.lkg_pwr = {56485, 56485, 56485, 56485, 56485, 56485} },
 	},
 	.lkg_idx = DEFAULT_LKG_IDX,
 	.row_num = UPOWER_OPP_NUM,
@@ -73,7 +73,7 @@ struct upower_tbl upower_tbl_l_26G26G = {
 
 struct upower_tbl upower_tbl_cluster_l_26G26G = {
 	.row = {
-		{.cap = 108, .volt = 65000, .dyn_pwr = 0,
+		{.cap = 108, .volt = 62500, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 		{.cap = 124, .volt = 65000, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
@@ -103,7 +103,7 @@ struct upower_tbl upower_tbl_cluster_l_26G26G = {
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 		{.cap = 231, .volt = 95000, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
-		{.cap = 241, .volt = 100000, .dyn_pwr = 0,
+		{.cap = 253, .volt = 101250, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 	},
 	.lkg_idx = DEFAULT_LKG_IDX,
@@ -400,8 +400,8 @@ struct upower_tbl upower_tbl_cci_26G26G = {
 
 struct upower_tbl upower_tbl_l_30G26G = {
 	.row = {
-		{.cap = 102, .volt = 65000, .dyn_pwr = 14987,
-			.lkg_pwr = {23131, 23131, 23131, 23131, 23131, 23131} },
+		{.cap = 102, .volt = 62500, .dyn_pwr = 11085,
+			.lkg_pwr = {21386, 21386, 21386, 21386, 21386, 21386} },
 		{.cap = 117, .volt = 65000, .dyn_pwr = 17984,
 			.lkg_pwr = {23131, 23131, 23131, 23131, 23131, 23131} },
 		{.cap = 128, .volt = 66875, .dyn_pwr = 21416,
@@ -430,8 +430,8 @@ struct upower_tbl upower_tbl_l_30G26G = {
 			.lkg_pwr = {46544, 46544, 46544, 46544, 46544, 46544} },
 		{.cap = 217, .volt = 95000, .dyn_pwr = 102413,
 			.lkg_pwr = {48670, 48670, 48670, 48670, 48670, 48670} },
-		{.cap = 227, .volt = 100000, .dyn_pwr = 120926,
-			.lkg_pwr = {55099, 55099, 55099, 55099, 55099, 55099} },
+		{.cap = 238, .volt = 101250, .dyn_pwr = 127389,
+			.lkg_pwr = {56485, 56485, 56485, 56485, 56485, 56485} },
 	},
 	.lkg_idx = DEFAULT_LKG_IDX,
 	.row_num = UPOWER_OPP_NUM,
@@ -448,7 +448,7 @@ struct upower_tbl upower_tbl_l_30G26G = {
 
 struct upower_tbl upower_tbl_cluster_l_30G26G = {
 	.row = {
-		{.cap = 102, .volt = 65000, .dyn_pwr = 0,
+		{.cap = 102, .volt = 62500, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 		{.cap = 117, .volt = 65000, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
@@ -478,7 +478,7 @@ struct upower_tbl upower_tbl_cluster_l_30G26G = {
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 		{.cap = 217, .volt = 95000, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
-		{.cap = 227, .volt = 100000, .dyn_pwr = 0,
+		{.cap = 238, .volt = 101250, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 	},
 	.lkg_idx = DEFAULT_LKG_IDX,
@@ -736,8 +736,8 @@ struct upower_tbl upower_tbl_cci_30G26G = {
 
 struct upower_tbl upower_tbl_l_30G28G = {
 	.row = {
-		{.cap = 103, .volt = 65000, .dyn_pwr = 14987,
-			.lkg_pwr = {23131, 23131, 23131, 23131, 23131, 23131} },
+		{.cap = 103, .volt = 62500, .dyn_pwr = 11085,
+			.lkg_pwr = {21386, 21386, 21386, 21386, 21386, 21386} },
 		{.cap = 118, .volt = 65000, .dyn_pwr = 17984,
 			.lkg_pwr = {23131, 23131, 23131, 23131, 23131, 23131} },
 		{.cap = 129, .volt = 66875, .dyn_pwr = 21416,
@@ -766,8 +766,8 @@ struct upower_tbl upower_tbl_l_30G28G = {
 			.lkg_pwr = {46544, 46544, 46544, 46544, 46544, 46544} },
 		{.cap = 221, .volt = 95000, .dyn_pwr = 102413,
 			.lkg_pwr = {48670, 48670, 48670, 48670, 48670, 48670} },
-		{.cap = 230, .volt = 100000, .dyn_pwr = 120926,
-			.lkg_pwr = {55099, 55099, 55099, 55099, 55099, 55099} },
+		{.cap = 242, .volt = 101250, .dyn_pwr = 127389,
+			.lkg_pwr = {56485, 56485, 56485, 56485, 56485, 56485} },
 	},
 	.lkg_idx = DEFAULT_LKG_IDX,
 	.row_num = UPOWER_OPP_NUM,
@@ -784,7 +784,7 @@ struct upower_tbl upower_tbl_l_30G28G = {
 
 struct upower_tbl upower_tbl_cluster_l_30G28G = {
 	.row = {
-		{.cap = 103, .volt = 65000, .dyn_pwr = 0,
+		{.cap = 103, .volt = 62500, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 		{.cap = 118, .volt = 65000, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
@@ -814,7 +814,7 @@ struct upower_tbl upower_tbl_cluster_l_30G28G = {
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 		{.cap = 221, .volt = 95000, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
-		{.cap = 230, .volt = 100000, .dyn_pwr = 0,
+		{.cap = 242, .volt = 101250, .dyn_pwr = 0,
 			.lkg_pwr = {0, 0, 0, 0, 0, 0} },
 	},
 	.lkg_idx = DEFAULT_LKG_IDX,
