@@ -937,7 +937,7 @@ static int panel_doze_disable(struct drm_panel *panel,
 	char doze_brightness_cmd2[] = {0x65, 0x00};
 	char doze_brightness_cmd3[] = {0x38};
 	char doze_brightness_cmd4[] = {0x2C};
-	char bl_tb[] = {0x51, 0x00,0x08};
+	char bl_tb[] = {0x51, 0x07,0xff};
 
 	char page_tb1[] = {0xF0, 0x55, 0xAA, 0x52, 0x08, 0x01};
 	char doze_brightness_cmd5[] = {0xCE, 0x0C};
@@ -958,6 +958,8 @@ static int panel_doze_disable(struct drm_panel *panel,
 	cb(dsi, handle, doze_brightness_cmd4, ARRAY_SIZE(doze_brightness_cmd4));
 	cb(dsi, handle, fps_tb, ARRAY_SIZE(fps_tb));
 	usleep_range(20 * 1000, 20 * 1000 + 10);
+	bl_tb[1] = bl_tb0[1];
+	bl_tb[2] = bl_tb0[2];
 	cb(dsi, handle, bl_tb, ARRAY_SIZE(bl_tb));
 	cb(dsi, handle, page_tb1, ARRAY_SIZE(page_tb1));
 	cb(dsi, handle, doze_brightness_cmd5, ARRAY_SIZE(doze_brightness_cmd5));
@@ -1011,8 +1013,8 @@ int panel_set_doze_brightness(struct drm_panel *panel, int doze_brightness)
 		bl_tb[4] = 0x55;
 	}
 	else {
-		bl_tb[1] = 0x00;
-		bl_tb[2] = 0x08;
+		bl_tb[1] = bl_tb0[1];
+		bl_tb[2] = bl_tb0[2];
 	}
 
 	cmd_msg->channel = 0;
