@@ -1159,6 +1159,13 @@ config SCHED_BORE
 
 	  If unsure, say Y here.
 
+config SCHED_CASS
+	bool "Capacity Aware Superset Scheduler"
+	depends on SMP
+	help
+	  Enables capacity-aware fair task placement using CPU capacity and
+	  relative utilization across CPUs of varying capacities.
+
 config SCHED_AUTOGROUP
 	bool "Automatic process group scheduling"
 	select CGROUPS
