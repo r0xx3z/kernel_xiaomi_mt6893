@@ -8873,16 +8873,17 @@ static int detach_tasks(struct lb_env *env)
 	struct task_struct *p, *nextp;
 	unsigned long load = 0;
 	int detached = 0;
+	int orig_loop = env->loop;
 
 	lockdep_assert_held(&env->src_rq->lock);
 
 	if (env->imbalance <= 0)
 		return 0;
 
-	if (!same_cluster(env->dst_cpu, env->src_cpu))
+	if (!cpus_share_cache(env->dst_cpu, env->src_cpu))
 		env->flags |= LBF_IGNORE_PREFERRED_CLUSTER_TASKS;
 
-	if (cpu_capacity(env->dst_cpu) < cpu_capacity(env->src_cpu))
+	if (capacity_of(env->dst_cpu) < capacity_of(env->src_cpu))
 		env->flags |= LBF_IGNORE_BIG_TASKS;
 
 redo:
@@ -8981,9 +8982,7 @@ redo:
 
 		continue;
 next:
-		trace_sched_load_balance_skip_tasks(env->src_cpu, env->dst_cpu,
-				env->src_grp_type, p->pid, load, task_util(p),
-				cpumask_bits(&p->cpus_allowed)[0]);
+		/* no local skip-task tracepoint */
 		if (!sched_feat(LB_ROTATE_BLOCK))
 			list_move_tail(&p->se.group_node, tasks);
 	}

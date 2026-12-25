@@ -93,7 +93,7 @@ static inline s64 nap_latency_req(unsigned int cpu)
 {
 	struct device *device = get_cpu_device(cpu);
 	int latency_req = pm_qos_request(PM_QOS_CPU_DMA_LATENCY);
-	int resume_latency = device ? dev_pm_qos_raw_read_value(device) : 0;
+	int resume_latency = device ? dev_pm_qos_read_value(device, DEV_PM_QOS_RESUME_LATENCY) : 0;
 
 	if (resume_latency && resume_latency < latency_req)
 		latency_req = resume_latency;
